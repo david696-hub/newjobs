@@ -1,0 +1,212 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+	/* Spacing tokens (unchanged) */
+	--space-xxs: 4px;
+	--space-xs: 8px;
+	--space-sm: 12px;
+	--space-md: 16px;
+	--space-lg: 24px;
+	--space-xl: 32px;
+
+	/* Font size tokens (unchanged) */
+	--font-xs: 0.75rem;
+	--font-sm: 0.875rem;
+	--font-md: 1rem;
+	--font-lg: 1.125rem;
+	--font-xl: 1.5rem;
+
+	/* Light mode colors - soft and professional */
+	--bg: #f8fafc;
+	--surface: rgba(255, 255, 255, 0.95);
+	--surface-strong: #ffffff;
+	--surface-soft: #f1f5f9;
+	--muted: #64748b;
+	--text: #0f172a;
+	--accent: #3b82f6;
+	--accent-soft: #dbeafe;
+	--danger: #ef4444;
+	--success: #10b981;
+	--warning: #f59e0b;
+	--border: rgba(148, 163, 184, 0.2);
+	--shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+	--shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.dark {
+	/* Dark mode colors - soft dark with proper contrast */
+	--bg: #0f172a;
+	--surface: rgba(30, 41, 59, 0.95);
+	--surface-strong: #1e293b;
+	--surface-soft: rgba(30, 64, 175, 0.1);
+	--muted: #94a3b8;
+	--text: #f1f5f9;
+	--accent: #60a5fa;
+	--accent-soft: rgba(96, 165, 250, 0.16);
+	--danger: #f87171;
+	--success: #34d399;
+	--warning: #fbbf24;
+	--border: rgba(148, 163, 184, 0.15);
+	--shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+	--shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+html,
+body,
+#root {
+	min-height: 100%;
+	background:
+		radial-gradient(circle at top, rgba(59, 130, 246, 0.12), transparent 32%),
+		linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 30%),
+		var(--bg);
+	color: var(--text);
+}
+
+body {
+	margin: 0;
+	font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+	transition:
+		background-color 0.2s ease-in-out,
+		border-color 0.2s ease-in-out,
+		color 0.2s ease-in-out,
+		box-shadow 0.2s ease-in-out,
+		transform 0.2s ease-in-out;
+}
+
+::selection {
+	background: rgba(37, 99, 235, 0.18);
+}
+
+.ui-surface {
+	background-color: var(--surface);
+	color: var(--text);
+	backdrop-filter: blur(14px);
+}
+
+.ui-surface-strong {
+	background-color: var(--surface-strong);
+	color: var(--text);
+}
+
+.ui-soft {
+	background-color: var(--surface-soft);
+}
+
+.ui-muted {
+	color: var(--muted);
+}
+
+.ui-border {
+	border-color: var(--border);
+}
+
+.ui-card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 24px;
+	box-shadow: var(--shadow-sm);
+	backdrop-filter: blur(18px);
+	transition: all 0.2s ease-in-out;
+}
+
+.ui-card:hover {
+	box-shadow: var(--shadow-md);
+	transform: translateY(-2px);
+}
+
+.ui-panel {
+	background: var(--surface-strong);
+	border: 1px solid var(--border);
+	border-radius: 20px;
+	box-shadow: var(--shadow-sm);
+	transition: all 0.2s ease-in-out;
+}
+
+.ui-panel:hover {
+	border-color: var(--accent);
+	box-shadow: var(--shadow-md);
+}
+
+.ui-input {
+	width: 100%;
+	border-radius: 16px;
+	border: 1px solid var(--border);
+	background: var(--surface-strong);
+	color: var(--text);
+	padding: 0.85rem 1rem;
+	outline: none;
+	transition: all 0.2s ease-in-out;
+}
+
+.ui-input::placeholder {
+	color: var(--muted);
+}
+
+.ui-input:focus {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.ui-button-primary {
+	background: var(--accent);
+	color: white;
+	border: none;
+	border-radius: 12px;
+	padding: 0.75rem 1.5rem;
+	font-weight: 600;
+	transition: all 0.2s ease-in-out;
+}
+
+.ui-button-primary:hover {
+	background: var(--accent);
+	opacity: 0.9;
+	transform: translateY(-1px);
+	box-shadow: var(--shadow-sm);
+}
+
+.ui-button-secondary {
+	background: var(--surface);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 0.75rem 1.5rem;
+	font-weight: 600;
+	transition: all 0.2s ease-in-out;
+}
+
+.ui-button-secondary:hover {
+	background: var(--surface-soft);
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.shadow-professional {
+	box-shadow: var(--shadow-md);
+}
+
+/* Theme transition utilities */
+* {
+	transition:
+		background-color 0.2s ease-in-out,
+		border-color 0.2s ease-in-out,
+		color 0.2s ease-in-out,
+		box-shadow 0.2s ease-in-out,
+		transform 0.2s ease-in-out;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
