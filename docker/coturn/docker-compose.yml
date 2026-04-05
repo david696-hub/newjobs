@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  coturn:
+    image: instrumentisto/coturn
+    container_name: coturn
+    restart: unless-stopped
+    ports:
+      - "3478:3478"
+      - "3478:3478/udp"
+    environment:
+      - REALM=${TURN_REALM:-example.com}
+      - EXTERNAL_IP=${TURN_EXTERNAL_IP}
+      - LISTEN_PORT=3478
+      - TLS_LISTEN_PORT=5349
+      - MIN_PORT=${TURN_MIN_PORT:-49152}
+      - MAX_PORT=${TURN_MAX_PORT:-65535}
+    command: ["--no-stdout-log", "--log-file", "/var/log/turnserver.log", "--external-ip", "${TURN_EXTERNAL_IP}"]
+    volumes:
+      - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
+      - ./turn-credentials:/data
